@@ -1,0 +1,18 @@
+.nav-sesion { display: flex; align-items: center; gap: 10px; }
+.nav-usuario {
+  color: #ff9000; font-weight: 700; font-size: 13px;
+  text-decoration: none; transition: opacity .2s;
+}
+.nav-usuario:hover { opacity: 0.8; }
+.btn-logout-nav {
+  background: #1d1d1b; color: #fff; border: none;
+  padding: 6px 14px; border-radius: 6px; font-size: 12px;
+  font-weight: 700; cursor: pointer; transition: background .2s;
+}
+.btn-logout-nav:hover { background: #ff9000; }
+.btn-login-nav {
+  background: #ff9000; color: #fff; font-weight: 700;
+  padding: 8px 18px; border-radius: 8px; font-size: 13px;
+  text-decoration: none; transition: background .2s;
+}
+.btn-login-nav:hover { background: #ef8700; }

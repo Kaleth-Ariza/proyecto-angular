@@ -1,0 +1,12 @@
+<div class="perfil-container">
+  <div class="perfil-card">
+    <div class="perfil-avatar">{{ usuario?.nombre?.charAt(0)?.toUpperCase() }}</div>
+    <h2>{{ usuario?.nombre }}</h2>
+    <p class="perfil-email">{{ usuario?.email }}</p>
+    <p class="perfil-fecha">Miembro desde: {{ usuario?.fechaRegistro }}</p>
+    <div class="perfil-acciones">
+      <button class="btn-1" (click)="volver()">← Volver al inicio</button>
+      <button class="btn-cerrar" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </div>
+</div>

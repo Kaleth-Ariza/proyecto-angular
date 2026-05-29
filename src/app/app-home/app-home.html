@@ -1,0 +1,36 @@
+<div [class]="isDarkMode ? 'dark-mode' : 'light-mode'">
+
+  <app-layout
+    [carrito]="carrito"
+    [isDarkMode]="isDarkMode"
+    [usuarioActivo]="usuarioActivo"
+    (darkModeToggle)="toggleDarkMode()"
+    (vaciarCarrito)="onVaciarCarrito()"
+    (eliminarDelCarrito)="onEliminarDelCarrito($event)"
+    (cerrarSesion)="cerrarSesion()">
+
+    <app-header></app-header>
+    <app-servicios></app-servicios>
+    <app-info></app-info>
+    <app-productos (carritoActualizado)="onCarritoActualizado($event)"></app-productos>
+
+    @if (usuarioActivo) {
+      <app-rifas></app-rifas>
+      <app-reservas></app-reservas>
+    } @else {
+      <section class="acceso-restringido container">
+        <div class="restringido-card">
+          <h3>Contenido exclusivo para miembros</h3>
+          <p>Inicia sesión para ver las Rifas y reservar eventos.</p>
+          <a routerLink="/login" class="btn-1">Iniciar Sesión</a>
+          <span>   </span>
+          <a routerLink="/signup" class="btn-1" style="background:#1d1d1b">Crear Cuenta</a>
+        </div>
+      </section>
+    }
+
+    <app-contacto></app-contacto>
+
+  </app-layout>
+
+</div>

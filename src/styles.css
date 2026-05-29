@@ -1,1 +1,879 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+}
+
+a, a:hover, a:visited, a:active {
+  text-decoration: none !important;
+}
+body {
+  font-family: 'Poppins', sans-serif !important;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- Modo Oscuro/Claro  --- */
+.light-mode {
+    background-color: #ffffff;
+    color: #1d1d1b;
+}
+
+.light-mode .menu .navbar ul li a {
+    color: #1d1d1b;
+}
+
+.light-mode .header-txt h1, .light-mode h2, .light-mode .product-txt h3, .light-mode .link h3 {
+    color: #1d1d1b;
+}
+
+.light-mode p, .light-mode th, .light-mode td {
+    color: #161212; /* Color base para párrafos en light mode */
+}
+
+/* DARK MODE */
+.dark-mode {
+    background-color: #1d1d1b;
+    color: #f5f5f5;
+}
+
+.dark-mode .menu .navbar ul li a {
+    color: #f5f5f5;
+}
+
+.dark-mode .menu .navbar ul li a:hover {
+    color: #ff9000;
+}
+
+.dark-mode .header-txt h1, .dark-mode h2, .dark-mode .product-txt h3, .dark-mode .link h3 {
+    color: #f5f5f5;
+}
+
+.dark-mode p {
+    color: #a0a0a0; /* Párrafos en dark mode */
+}
+
+.dark-mode .box {
+    box-shadow: 0 5px 10px rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .submenu:hover #carrito {
+    background-color: #33333397;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.dark-mode th, .dark-mode td {
+    color: #FFFFFF; /* Mantener blanco para el carrito */
+}
+
+.dark-mode .reservas-content input, 
+.dark-mode .reservas-content select {
+    background-color: #333;
+    color: #f5f5f5;
+    border: 1px solid #ff9000;
+}
+/* Fin Modo Oscuro/Claro */
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header{
+
+
+    display: flex;
+    align-items: center;
+    min-height: 70vh;
+    position: relative;
+}
+
+.menu{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    gap: 15px; /* Espacio entre el menú, el carrito y el botón de modo */
+}
+
+
+.logo{
+    font-size: 25px;
+    color: #ff9000;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.menu .navbar ul li {
+    position: relative;
+    float: left;
+}
+
+.menu .navbar ul li a {
+    font-size: 18px;
+    padding: 20px;
+    font-weight: 600;
+    display: block;
+}
+
+.menu .navbar ul li a:hover {
+    color: #c78a3f;
+}
+
+#menu {
+    display: none;
+}
+
+.menu-icono {
+    width: 25px;
+}
+
+.menu label {
+    cursor: pointer;
+    display: none;
+}
+
+.submenu {
+    position: relative;
+}
+
+.submenu #carrito {
+    display: none;
+}
+
+.submenu:hover #carrito {
+    display: block;
+    position: absolute;
+    right: 0;
+    backdrop-filter: blur(10px);
+    top: 100%;
+    z-index: 1;
+    background-color: #77777797;
+    padding: 20px;
+    min-width: 400px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    color: #FFFFFF;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.borrar {
+    background-color: #ff9000;
+    border-radius: 50%;
+    padding: 5px 10px;
+    text-decoration: none;
+    color: #FFFFFF;
+    font-weight: 800;
+}
+
+.bg {
+    position: absolute;
+    width: 700px;
+    top: 0;
+    right: 0;
+    z-index: -1;
+}
+
+
+.header-content {
+    display: flex;
+    align-items: center;
+}
+
+.header-txt {
+    width: 50%;
+    margin-right: 50px;
+}
+
+.header-txt h1 {
+    font-size: 55px;
+    line-height: 65px;
+    margin-bottom: 35px;
+}
+
+.header-txt p {
+    font-size: 16px;
+    margin-bottom: 45px;
+}
+
+.header-txt span {
+    color: #ffae00;
+}
+
+.btn-1 {
+    display: inline-block;
+    padding: 13px 45px;
+    border-radius: 25px;
+    background-color: #ff9000;
+    font-size: 16px;
+    color: #FFFFFF;
+    text-transform: capitalize;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-1:hover {
+    background-color: #EF8700;
+}
+
+.header-img {
+    width: 50%;
+    text-align: right;
+}
+
+.header-img img {
+    width: 650px;
+}
+
+.breakfast{
+    padding: 50px 0;
+}
+
+h2 {
+    font-size: 45px;
+    line-height: 55px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+p {
+    font-size: 16px;
+    margin-bottom: 45px;
+    text-align: center;
+}
+
+.breakfast-content {
+    display: flex;
+    justify-content: space-between;
+}
+
+.breakfast-1 {
+    display: flex;
+    align-items: center;
+    background-color: #ff9000;
+    padding: 10px;
+    border-radius: 15px;
+    width: 200px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.breakfast-1 h3 {
+    font-size: 16px;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.breakfast-1 img {
+    width: 50px;
+    margin-right: 25px;
+}
+
+.info {
+    padding: 100px 0;
+    position: relative;
+}
+
+.bg-2 {
+    position: absolute;
+    width: 300px;
+    z-index: -1;
+    top: 50px;
+}
+
+.info-content {
+    display: flex;
+    align-items: center;
+}
+
+.info-img {
+    width: 85%;
+    text-align: left;
+}
+
+.info-img img {
+    width: 450px;
+    margin-left: -50px;
+}
+
+.info-txt {
+    width: 50%;
+}
+
+.info-txt h2, .info-txt p {
+    text-align: left;
+}
+.info-txt .btn-1 {
+    margin-left: 0;
+}
+
+.products {
+    padding: 0 0 50px 0;
+    text-align: center;
+
+}
+
+
+.box-container {
+    margin-top: 55px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.box {
+    border-top: 2px solid #ff9000;
+    padding: 20px;
+    border-radius: 15px;
+    z-index: 1000;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    display: none;
+}
+
+.box:nth-child(1),
+.box:nth-child(2),
+.box:nth-child(3),
+.box:nth-child(4){
+    display: inline-block;
+}
+
+.box img {
+    width: 120px;
+}
+
+.product-txt h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.product-txt p {
+    margin-bottom: 25px;
+    text-align: center; /* Alineación del texto en la caja de producto */
+}
+
+.precio {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ff9000;
+}
+
+.btn-2 {
+    background-color: #ff9000;
+    margin: 50px auto; /* centrado horizontalmente */
+    display: block;      /* para que margin:auto funcione */
+    width: fit-content;
+    padding: 13px 35px;
+    border-radius: 25px;
+    color: #FFFFFF;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    grid-column: 1 / -1; 
+    justify-self: center;
+}
+
+.btn-2:hover {
+    background-color: #EF8700;
+}
+
+.btn-3 {
+    display: inline-block;
+    padding: 5px 25px;
+    background-color: #ff9000;
+    color: #FFFFFF;
+    border-radius: 10px;
+}
+
+.btn-3:hover {
+    background-color: #EF8700;
+}
+
+/* Estilos para el botón Dark Mode */
+.btn-4 {
+    background: none;
+    border: 2px solid #ff9000;
+    border-radius: 50%;
+    padding: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    line-height: 1; 
+    width: 45px;
+    height: 45px;
+    color: #ff9000;
+}
+
+.btn-4:hover {
+    background-color: #ff9000;
+    color: #1d1d1b;
+}
+
+
+/* --- Sección de Reservas --- */
+.reservas {
+    padding: 50px 0;
+    text-align: center;
+}
+
+.reservas-content {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .reservas-content {
+    background-color: #2c2c2c;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.reservas .btn-1 {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+/* --- Fin Sección de Reservas --- */
+
+
+.app {
+    padding: 30px 0;
+    display: flex;
+    align-items: center;
+}
+
+.app-txt {
+    width: 50%;
+}
+
+.app-txt h2, .app-txt p {
+    text-align: left;
+}
+
+.descarga {
+    display: flex;
+    gap: 15px;
+}
+
+.descarga img {
+    width: 150px;
+}
+
+.app-img {
+    width: 50%;
+    text-align: center;
+}
+
+.app-img img {
+    width: 450px;
+}
+
+.footer {
+    padding: 50px 0;
+    background-color: #ff9000;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+}
+
+.link h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #FFFFFF;
+}
+
+.link a {
+    color: #FFFFFF;
+    font-size: 16px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+@media (max-width:1200px){
+    .container {
+        padding: 0 20px; 
+    }
+}
+
+@media (max-width:991px){
+    .menu {
+        padding: 20px;
+    }
+
+    .menu label {
+        display: initial;
+    }
+
+    .menu .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #ff9000;
+        display: none;
+    }
+
+    .menu .navbar ul li {
+        width: 100%;
+    }
+
+    .menu .navbar ul li a {
+        color: #FFFFFF;
+    }
+    
+    .menu .navbar ul li a:hover {
+        color: #1d1d1b;
+    }
+
+    .logo {
+        display: block; 
+    }
+
+    #menu:checked ~ .navbar {
+        display: initial;
+    }
+
+    .submenu:hover #carrito {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .bg {
+        display: none;
+    }
+
+    .header-content {
+        padding: 100px 30px 30px 30px;
+        flex-direction: column;
+    }
+
+    .header-txt {
+        text-align: center;
+        width: 100%;
+        margin: 0 0 25px 0;
+    }
+    
+    .header-txt h1 {
+        font-size: 40px;
+        line-height: 50px;
+    }
+
+    .header-txt p {
+        margin-bottom: 20px;
+    }
+    
+    .header-txt h1, .header-txt p {
+        text-align: center;
+    }
+    
+    .header-txt .btn-1 {
+        margin: 0 auto;
+    }
+
+    .header-img {
+        width: 100%;
+        text-align: center;
+
+    }
+
+    .header-img img {
+        width: 300px;
+    }
+
+    .breakfast {
+        padding: 30px;
+    }
+
+    .breakfast-content {
+        flex-direction: column;
+        align-items: center;
+
+    }
+
+    .breakfast-1 {
+        justify-content: space-between;
+        padding: 10px 55px;
+        width: 100%;
+        max-width: 400px; 
+        margin-bottom: 25px;
+    }
+
+    .info {
+        padding: 30px;
+    }
+
+    .bg-2 {
+        display: none;
+    }
+
+    .info-content {
+        flex-direction: column;
+    }
+
+    .info-img {
+        width: 100%;
+        text-align: center;
+    }
+
+    .info-img img {
+        width: 250px;
+        margin-left: 0;
+    }
+
+    .info-txt {
+        width: 100%;
+        text-align: center;
+    }
+
+    .info-txt h2, .info-txt p {
+        text-align: center;
+    }
+    
+    .products {
+        padding: 30px;
+
+    }  
+
+    .box-container {
+        margin-top: 25px;
+    }
+    
+    .box {
+        max-width: 350px;
+        margin: 0 auto;
+    }
+
+    .reservas {
+        padding: 30px;
+    }
+
+    .reservas-content {
+        padding: 20px;
+    }
+
+    .app {
+        flex-direction: column;
+        padding: 30px;
+    }
+
+    .app-txt{
+        width: 100%;
+        text-align: center;
+    }
+    
+    .app-txt h2, .app-txt p {
+        text-align: center;
+    }
+
+    .descarga {
+        flex-direction: row;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+    
+    .descarga img {
+        width: 120px;
+    }
+
+    .app-img {
+        width: 100%;
+        text-align: center;
+    }
+
+    .app-img img {
+        width: 300px;
+    }
+
+    .footer {
+        padding: 30px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .link {
+        margin-bottom: 20px;
+    }
+    
+    .link ul {
+        padding: 0;
+    }
+    
+    .footer .descarga {
+        justify-content: center;
+    }
+
+}
+
+
+/* --- Sección de Rifas --- */
+.rifas {
+    padding: 50px 0;
+    text-align: center;
+}
+
+.rifas-content {
+    padding: 20px;
+    margin: 0 auto;
+}
+
+.rifas-content .box {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.dark-mode .rifas-content .box {
+     box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.rifas-content .box:hover {
+    transform: translateY(-5px);
+}
+/* ===== EFECTOS Y HOVER DE BOTONES ===== */
+
+/* btn-1: hover ya está en el original, este agrega cursor y transición */
+.btn-1 {
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+.btn-1:hover {
+  background-color: #EF8700;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 144, 0, 0.4);
+}
+.btn-1:active { transform: translateY(0); }
+
+/* btn-3: botones "Añadir al Pedido" y "Vaciar Pedido" */
+.btn-3 {
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.15s;
+}
+.btn-3:hover {
+  background-color: #EF8700;
+  transform: scale(1.05);
+}
+.btn-3:active { transform: scale(0.97); }
+
+/* btn-2: botón "Ver Más Productos" */
+.btn-2 {
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+.btn-2:hover {
+  background-color: #EF8700;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 144, 0, 0.4);
+}
+.btn-2:active { transform: translateY(0); }
+
+/* Tarjetas de productos: efecto hover */
+.box {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(255, 144, 0, 0.25);
+}
+
+/* Tarjetas de servicios */
+.breakfast-1 {
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: default;
+}
+.breakfast-1:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Logo hover */
+.logo {
+  transition: color 0.3s, letter-spacing 0.3s;
+}
+.logo:hover {
+  color: #EF8700;
+  letter-spacing: 1px;
+}
+
+/* Carrito - imagen hover */
+#img-carrito {
+  width: 30px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+#img-carrito:hover { transform: scale(1.15); }
+
+/* Botón borrar del carrito */
+.borrar {
+  transition: background-color 0.2s, transform 0.15s;
+}
+.borrar:hover {
+  background-color: #cc7000;
+  transform: scale(1.1);
+}
+
+/* Links del footer */
+.link a {
+  transition: color 0.2s, padding-left 0.2s;
+}
+.link a:hover {
+  color: #1d1d1b;
+  padding-left: 6px;
+}
+
+/* Imagen principal del header */
+.header-img img {
+  transition: transform 0.4s;
+}
+.header-img img:hover { transform: scale(1.03) rotate(-1deg); }
+
+/* ===== FIN EFECTOS ===== */
+.acceso-restringido { padding: 80px 20px; text-align: center; }
+.restringido-card {
+  background: #1d1d1b; border: 2px dashed #ff9000;
+  border-radius: 16px; padding: 48px; display: inline-block;
+  max-width: 500px;
+}
+.restringido-card h3 { color: #ff9000; font-size: 22px; margin-bottom: 12px; }
+.restringido-card p { color: #aaa; margin-bottom: 24px; }

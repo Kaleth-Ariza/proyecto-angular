@@ -1,0 +1,13 @@
+<app-navbar
+  [usuarioActivo]="usuarioActivo"
+  [carrito]="carrito"
+  [isDarkMode]="isDarkMode"
+  (darkModeToggle)="darkModeToggle.emit()"
+  (vaciarCarrito)="vaciarCarrito.emit()"
+  (eliminarDelCarrito)="eliminarDelCarrito.emit($event)"
+  (cerrarSesion)="cerrarSesion.emit()">
+</app-navbar>
+
+<ng-content></ng-content>
+
+<app-footer></app-footer>

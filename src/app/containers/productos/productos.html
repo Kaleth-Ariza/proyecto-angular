@@ -1,0 +1,18 @@
+<main class="products container" id="productos">
+  <h2>Nuestra Carta de Licores y Cervezas</h2>
+
+  <div class="box-container" id="lista-1">
+
+    @for (producto of productosVisibles; track producto.id) {
+      <app-producto-card
+        [producto]="producto"
+        (agregarAlCarrito)="onAgregarAlCarrito($event)">
+      </app-producto-card>
+    }
+
+    @if (hayMasProductos) {
+      <div class="btn-2" id="load-more" (click)="verMas()">Ver Más Productos</div>
+    }
+
+  </div>
+</main>

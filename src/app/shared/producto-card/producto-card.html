@@ -1,0 +1,12 @@
+<div class="box" style="display:inline-block">
+  <img [src]="'imagenes/' + producto.imagen" [alt]="producto.nombre">
+  <div class="product-txt">
+    <h3>{{ producto.nombre }}</h3>
+    <p>{{ producto.descripcion }}</p>
+    <p class="precio">{{ producto.precio | currency:'COP':'symbol':'1.0-0' }}</p>
+    <a href="#" class="agregar-carrito btn-3"
+       (click)="$event.preventDefault(); agregarAlCarrito.emit(producto)">
+      Añadir al Pedido
+    </a>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Iniciar Sesión</h2>
+    <p>Bienvenido de vuelta a <span style="color:#ff9000">La Cueva</span></p>
+
+    <div class="form-group">
+      <label>Correo electrónico</label>
+      <input type="email" [(ngModel)]="email" placeholder="tu@correo.com" />
+    </div>
+    <div class="form-group">
+      <label>Contraseña</label>
+      <input type="password" [(ngModel)]="password" placeholder="••••••••" />
+    </div>
+
+    @if (error) {
+      <p class="auth-error">{{ error }}</p>
+    }
+
+    <button class="btn-1" (click)="onLogin()">Entrar</button>
+    <p class="auth-link">¿No tienes cuenta? <a routerLink="/signup">Regístrate</a></p>
+  </div>
+</div>

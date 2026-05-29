@@ -1,0 +1,65 @@
+<div class="menu container">
+  <a href="#inicio" class="logo">La Cueva Bar</a>
+
+  <input type="checkbox" id="menu">
+  <label for="menu">
+    <img src="imagenes/menu.png" class="menu-icono" alt="menú">
+  </label>
+
+  <nav class="navbar">
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#rifas">Rifas</a></li>
+      <li><a href="#reservas">Eventos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <div>
+    <ul>
+      <li class="submenu">
+        <img src="imagenes/car.svg" id="img-carrito" alt="carrito">
+        <div id="carrito">
+          <table id="lista-carrito">
+            <thead>
+              <tr>
+                <th>Imagen</th><th>Nombre</th><th>Precio</th><th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of carrito; track $index) {
+                <tr>
+                  <td><img [src]="'imagenes/' + item.imagen" width="60" [alt]="item.nombre"></td>
+                  <td>{{ item.nombre }}</td>
+                  <td>{{ item.precio | currency:'COP':'symbol':'1.0-0' }}</td>
+                  <td>
+                    <a href="#" class="borrar"
+                       (click)="$event.preventDefault(); eliminarDelCarrito.emit($index)">X</a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+          <a href="#" id="vaciar-carrito" class="btn-3"
+             (click)="$event.preventDefault(); vaciarCarrito.emit()">Vaciar Pedido</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+  @if (usuarioActivo) {
+  <div class="nav-sesion">
+    <a routerLink="/perfil" class="nav-usuario">
+      👤 {{ usuarioActivo.nombre }}
+    </a>
+    <button class="btn-logout-nav" (click)="cerrarSesion.emit()">Salir</button>
+  </div>
+} @else {
+  <a routerLink="/login" class="btn-login-nav">Iniciar Sesión</a>
+}
+
+  <button id="dark-mode-toggle" class="btn-4" (click)="darkModeToggle.emit()">
+    {{ isDarkMode ? '☀️' : '🌙' }}
+  </button>
+</div>
